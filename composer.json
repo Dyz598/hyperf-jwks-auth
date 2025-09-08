@@ -1,0 +1,47 @@
+{
+    "name": "dyz598/hyperf-jwks-auth",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "php",
+        "hyperf"
+    ],
+    "description": "A package that implements a JWKS guard using menumbing/auth",
+    "autoload": {
+        "psr-4": {
+            "HyperfJwksAuth\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=8.3",
+        "hyperf/di": "^3.1",
+        "menumbing/auth": "^1.0",
+        "firebase/php-jwt": "^6.11"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "mockery/mockery": "^1.0",
+        "phpstan/phpstan": "^1.0",
+        "phpunit/phpunit": ">=7.0",
+        "swoole/ide-helper": "^4.5"
+    },
+    "suggest": {
+        "swow/swow": "Required to create swow components."
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit -c phpunit.xml --colors=always",
+        "analyse": "phpstan analyse --memory-limit 1024M -l 0 ./src",
+        "cs-fix": "php-cs-fixer fix $1"
+    },
+    "extra": {
+        "hyperf": {
+            "config": "HyperfJwksAuth\\ConfigProvider"
+        }
+    }
+}
