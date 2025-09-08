@@ -36,6 +36,10 @@ class JwksGuard implements GuardInterface
         $jwks = $this->jwks();
         $jwt = $this->bearerToken($this->request);
 
+        if (empty($jwt)) {
+            return null;
+        }
+
         $decoded = JWT::decode($jwt, JWK::parseKeySet($jwks));
 
         return $this->provider->retrieveById($decoded->sub);
